@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>한국어 회화 튜터 · Korean Conversation Tutor</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Start over">
+      <span class="brand-ko">회화 튜터</span>
+      <span class="brand-en">Korean conversation practice</span>
+    </a>
+    <p class="masthead-note" id="modelNote" aria-live="polite"></p>
+  </header>
+
+  <main>
+    <!-- 1. Choose a speech level -->
+    <section id="setup" class="setup" aria-labelledby="levelHeading">
+      <div class="setup-intro">
+        <h1 id="levelHeading">Who are you talking to?</h1>
+        <p>Pick a speech level. They're ordered from most formal to most casual.</p>
+      </div>
+
+      <ol id="registers" class="ladder" aria-label="Speech levels, most formal first"></ol>
+
+      <!-- 2. Choose a scene -->
+      <div id="sceneBlock" class="scenes" hidden>
+        <h2 id="sceneHeading">Choose a scene</h2>
+        <ul id="scenarios" class="scene-list"></ul>
+
+        <form id="customForm" class="custom">
+          <label for="customText">Or describe your own situation</label>
+          <div class="custom-row">
+            <input id="customText" type="text" maxlength="300"
+                   placeholder="e.g. returning a sweater at a department store">
+            <button type="submit" class="btn">Build scene</button>
+          </div>
+        </form>
+      </div>
+      <div id="setupStatus" class="status" aria-live="polite"></div>
+    </section>
+
+    <!-- 3. Conversation -->
+    <section id="chat" class="chat" hidden>
+      <div class="chat-main">
+        <div class="chat-bar">
+          <span class="register-pill" id="chatRegister"></span>
+          <h1 class="chat-title" id="chatTitle"></h1>
+          <div class="chat-actions">
+            <button type="button" class="link" id="newScene">Change scene</button>
+            <button type="button" class="link" id="changeLevel">Change level</button>
+          </div>
+        </div>
+
+        <ol id="log" class="log" aria-live="polite"></ol>
+        <div id="chatStatus" class="status"></div>
+      </div>
+
+      <aside class="brief" aria-label="Scene brief">
+        <details id="briefDetails" open>
+          <summary>Scene brief</summary>
+          <p class="brief-setting" id="briefSetting"></p>
+          <p class="brief-roles" id="briefRoles"></p>
+
+          <h3>Your goals</h3>
+          <ol id="goals" class="goals"></ol>
+          <p class="goals-count" id="goalsCount"></p>
+
+          <h3>Useful expressions</h3>
+          <ul id="expressions" class="expressions"></ul>
+        </details>
+      </aside>
+    </section>
+  </main>
+
+  <form id="composer" class="composer" hidden>
+    <label for="input" class="visually-hidden">Your reply in Korean</label>
+    <textarea id="input" rows="1" maxlength="500" placeholder="한국어로 답해 보세요…"></textarea>
+    <button type="submit" id="send" class="btn">Send</button>
+  </form>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
